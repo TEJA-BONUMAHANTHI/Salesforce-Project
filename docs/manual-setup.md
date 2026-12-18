@@ -32,19 +32,24 @@ sf org display --target-org CloudnestDev
 ## 4. Deploy and run Apex tests
 
 ```powershell
-sf project deploy start --target-org CloudnestDev --manifest manifest/package.xml --test-level RunLocalTests
+sf project deploy start --target-org CloudnestDev --manifest manifest/package.xml --test-level RunSpecifiedTests --tests CaseSlaTriggerHandlerTest
 sf apex run test --target-org CloudnestDev --tests CaseSlaTriggerHandlerTest --code-coverage --result-format human
 ```
 
-Wait for the deployment command to say success and inspect every compile/test failure. Save the deployment ID, test result, and coverage output for the report. The code was XML-checked locally, but org compilation and test results have not yet been observed from this repository's authoring session.
+The implementation was deployed to the supplied Developer Edition org on 2026-12-19. `CaseSlaTriggerHandlerTest` passed 9/9 tests, and the project Apex components met the per-component coverage threshold. The org contains unrelated Apex classes, so the deployment used `RunSpecifiedTests` instead of relying on org-wide average coverage. To deploy into another org, use the commands above and inspect the deployment and test results.
 
 ## 5. Put the LWC on a page (this is the live preview step)
 
-1. In Salesforce Setup, open **Lightning App Builder** and create a **Home Page** (or open an existing Home page).
-2. Find **Support SLA Work Queue** in the custom components list and drag it onto the canvas.
-3. Save, then **Activate** it and assign it to the app/profile as appropriate.
-4. Return to the Salesforce app, open that Home page, and refresh. The component displays visible open Cases; use its status selector and Refresh button.
-5. If the component is not listed, verify that deployment included `supportWorkPanel`, then reopen App Builder. If the component reports access errors, assign `Support_SLA_Agent` and confirm the user has access to Case records.
+The supplied org now has the **Cloudnest Support SLA Home** Lightning page with one **Support SLA Work Queue** component. It is activated as the **Sales** app default; the org-wide Home page default is unchanged. The preview is available at the Salesforce app Home URL. It shows an empty state until open Cases are created.
+
+To reproduce the page in another org:
+
+1. In Salesforce Setup, open **Lightning App Builder** and create a **Home Page**.
+2. Find **Support SLA Work Queue** in the custom components list and drag it onto the canvas once.
+3. Save, then **Activate** it for the intended Lightning app. Choose an app-specific default when you want to keep the org-wide Home default unchanged.
+4. Assign `Support_SLA_Agent` to each intended preview/agent user. It grants Case create/read/edit (no delete), read-only escalation-event access, the SLA field access, and Apex controller access.
+5. Open the selected Lightning app's Home tab and refresh. The component lists open Cases visible to that user; use its status selector and Refresh button.
+6. If the component is not listed, verify that deployment included `supportWorkPanel`, then reopen App Builder. If the user-mode Case query reports missing fields, check the permission-set assignment and Case field access.
 
 The Salesforce Setup **Apex Classes** page is not the UI preview for an LWC. The project preview is the Lightning page after deployment and activation.
 
