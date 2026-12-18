@@ -14,11 +14,11 @@ private class CaseSlaTriggerHandlerTest {
         ticket = [SELECT First_Response_At__c FROM Case WHERE Id=:ticket.Id];
         System.assertNotEquals(null, ticket.First_Response_At__c);
     }
-    @IsTest static void rejectsMissingPolicy() {
-        Case ticket = newTicket('Unconfigured product', 'High'); ticket.Product_Area__c='Mobile App';
+    @IsTest static void rejectsMissingProductArea() {
+        Case ticket = newTicket('Missing product area', 'High'); ticket.Product_Area__c=null;
         Database.SaveResult result = Database.insert(ticket, false);
         System.assertEquals(false, result.isSuccess());
-        System.assert(result.getErrors()[0].getMessage().contains('No active SLA policy'));
+        System.assert(result.getErrors()[0].getMessage().contains('Select a Product Area'));
     }
     @IsTest static void handlesBulkInsertAndPolicyChange() {
         List<Case> tickets = new List<Case>();

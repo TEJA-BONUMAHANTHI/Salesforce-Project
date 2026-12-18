@@ -1,6 +1,6 @@
-# Proposed ERD
+# Current Source ERD
 
-This is a design proposal; update it to match the final Salesforce Schema Builder screenshot.
+This diagram reflects the committed source model. Confirm it against Schema Builder after org deployment.
 
 ~~~mermaid
 erDiagram
@@ -27,10 +27,13 @@ erDiagram
     String Status
     String Priority
     String Product_Area__c
-    DateTime First_Response_Due_At__c
-    DateTime Resolution_Due_At__c
+    DateTime First_Response_Due__c
+    DateTime Resolution_Due__c
     DateTime First_Response_At__c
     String SLA_State__c
+    Number SLA_Cycle__c
+    Boolean Resolution_Overdue__c
+    Number Escalation_Count__c
   }
   TICKET_ESCALATION_EVENT {
     Id Id
@@ -38,14 +41,17 @@ erDiagram
     String Event_Type__c
     DateTime Event_At__c
     String Reason__c
-    Id Actor__c
+    String Event_Key__c
+    Number SLA_Cycle__c
   }
   SLA_POLICY_METADATA {
     String DeveloperName
-    String Product_Area__c
-    String Priority__c
-    Number Response_Target_Minutes__c
-    Number Resolution_Target_Minutes__c
+    String Product_Area_Key__c
+    String Priority_Key__c
+    Number First_Response_Minutes__c
+    Number Resolution_Minutes__c
+    Number Warning_Before_Minutes__c
+    String Business_Hours_Name__c
   }
 ~~~
 

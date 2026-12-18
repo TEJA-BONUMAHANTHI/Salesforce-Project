@@ -10,5 +10,6 @@
   <fieldPermissions><editable>false</editable><field>Case.First_Response_At__c</field><readable>true</readable></fieldPermissions>
   <fieldPermissions><editable>false</editable><field>Case.SLA_State__c</field><readable>true</readable></fieldPermissions>
   <fieldPermissions><editable>false</editable><field>Case.SLA_Cycle__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.Escalation_Count__c</field><readable>true</readable></fieldPermissions>
   <fieldPermissions><editable>false</editable><field>Case.Resolution_Overdue__c</field><readable>true</readable></fieldPermissions>
 </PermissionSet>
