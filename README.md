@@ -13,9 +13,10 @@ This Salesforce CRM project is based on the supplied 200-title list and project 
 - [x] Selected an exact title from the provided project-title list.
 - [x] Reviewed the supplied documentation rubric.
 - [x] Defined the business problem, first-pass scope, and Epic traceability.
-- [ ] Confirm the Salesforce org and available licences.
-- [x] Build the first Salesforce DX implementation slice (org deployment and Apex execution still pending).
-- [ ] Capture evidence in the Salesforce org and complete test execution/coverage review.
+- [x] Confirm the Salesforce Developer Edition org.
+- [x] Deploy the Salesforce DX implementation slice to the org.
+- [x] Run the project Apex test suite (9/9 tests passed; all project Apex components met the deployment coverage threshold).
+- [ ] Activate the Home page containing the work-queue component and capture Salesforce evidence.
 - [ ] Complete screenshots, solution document, and demo recording.
 - [x] Publish project planning commits to the supplied GitHub repository.
 
@@ -37,7 +38,7 @@ This Salesforce CRM project is based on the supplied 200-title list and project 
 
 ## Implementation notes
 
-Standard Salesforce Case records are the tickets. Custom Metadata holds SLA targets by product area and priority. A Case trigger calculates deadlines and captures first response, a batch/scheduler records approaching or breached targets idempotently, and the agent work-queue LWC presents open cases. Policies default to elapsed minutes for a predictable demo; configuring a Business Hours name switches deadline calculation to Salesforce Business Hours. No outbound customer messages are sent. The source has passed local XML parsing, but must be deployed and tested in the target org before org behavior or coverage can be claimed.
+Standard Salesforce Case records are the tickets. Custom Metadata holds SLA targets by product area and priority. A Case trigger calculates deadlines and captures first response, a batch/scheduler records approaching or breached targets idempotently, and the agent work-queue LWC presents open cases. Policies default to elapsed minutes for a predictable demo; configuring a Business Hours name switches deadline calculation to Salesforce Business Hours. No outbound customer messages are sent. The implementation was deployed to the target Developer Edition org on 2026-12-19. `CaseSlaTriggerHandlerTest` passed 9/9 tests, and every project Apex component met Salesforce's per-component coverage requirement for the specified-test deployment. This is not a claim that the whole org has 75% average coverage: the org contains unrelated Apex classes outside this project. The Lightning Home page draft has been saved; adding the work-queue component and activating the page are still pending, as are reviewer evidence and the demo recording.
 
 ## Deploy and validate
 
@@ -45,7 +46,7 @@ Install Salesforce CLI (`sf`), authenticate to a sandbox/Developer Edition org, 
 
 ```powershell
 sf org login web --instance-url https://login.salesforce.com --alias CloudnestDev --set-default
-sf project deploy start --target-org CloudnestDev --manifest manifest/package.xml --test-level RunLocalTests
+sf project deploy start --target-org CloudnestDev --manifest manifest/package.xml --test-level RunSpecifiedTests --tests CaseSlaTriggerHandlerTest
 sf apex run test --target-org CloudnestDev --tests CaseSlaTriggerHandlerTest --code-coverage --result-format human
 ```
 

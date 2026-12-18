@@ -1,13 +1,15 @@
-public with sharing class SlaEscalationBatch implements Database.Batchable<Case>, Schedulable {
+public with sharing class SlaEscalationBatch implements Database.Batchable<SObject>, Schedulable {
     public Database.QueryLocator start(Database.BatchableContext context) {
         return Database.getQueryLocator([SELECT Id, CaseNumber, Priority, Status, Subject, OwnerId, Product_Area__c, SLA_Cycle__c, SLA_State__c, First_Response_Due__c, First_Response_At__c, Resolution_Due__c FROM Case WHERE IsClosed = false AND Product_Area__c != null]);
     }
-    public void execute(Database.BatchableContext context, List<Case> scope) {
+    public void execute(Database.BatchableContext context, List<SObject> scope) {
+        List<Case> tickets = new List<Case>();
+        for (SObject row : scope) tickets.add((Case) row);
         Datetime nowAt = System.now();
         List<Case> updates = new List<Case>();
         List<Ticket_Escalation_Event__c> events = new List<Ticket_Escalation_Event__c>();
         Set<String> keys = new Set<String>();
-        for (Case ticket : scope) {
+        for (Case ticket : tickets) {
             SLA_Policy__mdt policy = SlaPolicyProvider.findPolicy(ticket.Product_Area__c, ticket.Priority);
             if (policy == null) continue;
             Integer warning = policy.Warning_Before_Minutes__c.intValue();
