@@ -13,8 +13,9 @@ public inherited sharing class CaseSlaTriggerHandler {
                 Boolean policyChanged = isNew || oldTicket.Product_Area__c != ticket.Product_Area__c || oldTicket.Priority != ticket.Priority;
                 Boolean firstActive = isNew && ticket.Status != 'Closed' || oldTicket != null && oldTicket.Status == 'New' && ticket.Status != 'New' && ticket.Status != 'Closed';
                 if (ticket.Status == 'Closed') {
-                    ticket.SLA_State__c = 'Met';
-                    ticket.Resolution_Overdue__c = false;
+                    Boolean missedResolutionTarget = ticket.Resolution_Due__c != null && ticket.Resolution_Due__c <= nowAt;
+                    ticket.SLA_State__c = missedResolutionTarget ? 'Breached' : 'Met';
+                    ticket.Resolution_Overdue__c = missedResolutionTarget;
                     continue;
                 }
                 if (String.isBlank(ticket.Product_Area__c)) { ticket.addError('Select a Product Area to start SLA tracking.'); continue; }
@@ -24,7 +25,7 @@ public inherited sharing class CaseSlaTriggerHandler {
                     ticket.SLA_Cycle__c = isNew ? 1 : (oldTicket.SLA_Cycle__c == null ? 1 : oldTicket.SLA_Cycle__c + 1);
                     ticket.First_Response_At__c = null;
                 }
-                if (firstActive || policyChanged) {
+                if (firstActive || policyChanged || newCycle && !isNew) {
                     SlaClock clock = SlaPolicyProvider.clockFor(policy);
                     ticket.First_Response_Due__c = clock.addMinutes(nowAt, policy.First_Response_Minutes__c.intValue(), policy.Business_Hours_Name__c);
                     ticket.Resolution_Due__c = clock.addMinutes(nowAt, policy.Resolution_Minutes__c.intValue(), policy.Business_Hours_Name__c);

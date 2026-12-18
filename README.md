@@ -49,7 +49,7 @@ sf project deploy start --target-org CloudnestDev --manifest manifest/package.xm
 sf apex run test --target-org CloudnestDev --tests CaseSlaTriggerHandlerTest --code-coverage --result-format human
 ```
 
-Assign `Support_SLA_Agent` to an agent user, place **Support SLA Work Queue** on a Lightning page, create sample Cases, and schedule the hourly monitor with `SlaEscalationScheduler.scheduleHourly();` in Execute Anonymous. See the [developer walkthrough](docs/developer-guide.md), [acceptance tests](docs/acceptance-tests.md), and [demo script](docs/demo-script.md).
+Assign `Support_SLA_Agent` to an agent user, place **Support SLA Work Queue** on a Lightning page, create sample Cases, and schedule the hourly monitor with `SlaEscalationScheduler.scheduleHourly();` in Execute Anonymous. See the [developer walkthrough](docs/developer-guide.md), [reviewer explanation](docs/reviewer-explanation.md), [manual setup](docs/manual-setup.md), [acceptance tests](docs/acceptance-tests.md), and [demo script](docs/demo-script.md).
 
 ## Source material
 

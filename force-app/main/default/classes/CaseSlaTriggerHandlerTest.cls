@@ -30,10 +30,20 @@ private class CaseSlaTriggerHandlerTest {
         System.assertEquals(1, one.SLA_Cycle__c);
         System.assertNotEquals(null, one.First_Response_Due__c);
     }
+    @IsTest static void reopenStartsNewCycleAndRetainsTargetRules() {
+        Case ticket = newTicket('Reopen support request', 'High'); insert ticket;
+        update new Case(Id=ticket.Id, Status='Working');
+        update new Case(Id=ticket.Id, Status='Closed');
+        update new Case(Id=ticket.Id, Status='New');
+        ticket = [SELECT SLA_Cycle__c, First_Response_At__c, First_Response_Due__c FROM Case WHERE Id=:ticket.Id];
+        System.assertEquals(2, ticket.SLA_Cycle__c);
+        System.assertEquals(null, ticket.First_Response_At__c);
+        System.assert(ticket.First_Response_Due__c > System.now());
+    }
     @IsTest static void batchWritesIdempotentEscalationEvents() {
         Case ticket = newTicket('Needs escalation', 'High'); insert ticket;
         update new Case(Id=ticket.Id, First_Response_Due__c=System.now().addMinutes(-5), Resolution_Due__c=System.now().addMinutes(-1));
-        Test.startTest(); Database.executeBatch(new SlaEscalationBatch(), 200); Test.stopTest();
-        System.assert([SELECT count() FROM Ticket_Escalation_Event__c WHERE Case__c=:ticket.Id] > 0);
+        Test.startTest(); Database.executeBatch(new SlaEscalationBatch(), 200); Database.executeBatch(new SlaEscalationBatch(), 200); Test.stopTest();
+        System.assertEquals(2, [SELECT count() FROM Ticket_Escalation_Event__c WHERE Case__c=:ticket.Id], 'Repeated batch runs must not duplicate the same response/resolution threshold events');
     }
 }

@@ -5,7 +5,7 @@
 1. An agent creates a standard Salesforce Case and chooses Product Area and Priority.
 2. `CaseSlaTrigger` delegates to `CaseSlaTriggerHandler`. It reads the matching `SLA_Policy__mdt` record and sets first-response and resolution deadlines.
 3. The clock strategy chooses elapsed minutes when the policy has no Business Hours name. If a name is configured, `BusinessHoursSlaClock` resolves that active `BusinessHours` record and uses Salesforce's business-time calculation.
-4. When the Case leaves New, the handler stamps first response. Closing the ticket sets the SLA state to Met. Reopening clears the response timestamp and starts a new SLA cycle while leaving old escalation events attached to the Case.
+4. When the Case leaves New, the handler stamps first response. Closing before the resolution deadline sets the SLA state to Met; closing after it remains Breached. Reopening clears the response timestamp, recalculates targets, and starts a new SLA cycle while leaving old escalation events attached to the Case.
 5. `SlaEscalationBatch` checks open Cases in scopes of up to 200. It creates an at-risk or breach event keyed by Case, SLA cycle, and threshold type. The unique key makes reruns idempotent.
 6. `SupportWorkPanel` calls a sharing-aware Apex controller. `WITH USER_MODE` enforces the running user's object and field permissions in addition to record sharing.
 
