@@ -16,7 +16,8 @@ This Salesforce CRM project is based on the supplied 200-title list and project 
 - [x] Confirm the Salesforce Developer Edition org.
 - [x] Deploy the Salesforce DX implementation slice to the org.
 - [x] Run the project Apex test suite (9/9 tests passed; all project Apex components met the deployment coverage threshold).
-- [ ] Activate the Home page containing the work-queue component and capture Salesforce evidence.
+- [x] Activate and verify the Home page in the Sales app.
+- [ ] Add realistic demo Cases and capture Salesforce evidence.
 - [ ] Complete screenshots, solution document, and demo recording.
 - [x] Publish project planning commits to the supplied GitHub repository.
 
@@ -38,7 +39,7 @@ This Salesforce CRM project is based on the supplied 200-title list and project 
 
 ## Implementation notes
 
-Standard Salesforce Case records are the tickets. Custom Metadata holds SLA targets by product area and priority. A Case trigger calculates deadlines and captures first response, a batch/scheduler records approaching or breached targets idempotently, and the agent work-queue LWC presents open cases. Policies default to elapsed minutes for a predictable demo; configuring a Business Hours name switches deadline calculation to Salesforce Business Hours. No outbound customer messages are sent. The implementation was deployed to the target Developer Edition org on 2026-12-19. `CaseSlaTriggerHandlerTest` passed 9/9 tests, and every project Apex component met Salesforce's per-component coverage requirement for the specified-test deployment. This is not a claim that the whole org has 75% average coverage: the org contains unrelated Apex classes outside this project. The Lightning Home page draft has been saved; adding the work-queue component and activating the page are still pending, as are reviewer evidence and the demo recording.
+Standard Salesforce Case records are the tickets. Custom Metadata holds SLA targets by product area and priority. A Case trigger calculates deadlines and captures first response, a batch/scheduler records approaching or breached targets idempotently, and the agent work-queue LWC presents open cases. Policies default to elapsed minutes for a predictable demo; configuring a Business Hours name switches deadline calculation to Salesforce Business Hours. No outbound customer messages are sent. The implementation was deployed to the target Developer Edition org on 2026-12-19. `CaseSlaTriggerHandlerTest` passed 9/9 tests, and every project Apex component met Salesforce's per-component coverage requirement for the specified-test deployment. This is not a claim that the whole org has 75% average coverage: the org contains unrelated Apex classes outside this project. The `Cloudnest Support SLA Home` Lightning page contains one **Support SLA Work Queue** component and is active as the Sales app default; the org-wide Home default was left unchanged. The preview loads successfully, with the empty state shown until demo Cases are added. Reviewer screenshots and the demo recording are still pending.
 
 ## Deploy and validate
 
@@ -50,7 +51,7 @@ sf project deploy start --target-org CloudnestDev --manifest manifest/package.xm
 sf apex run test --target-org CloudnestDev --tests CaseSlaTriggerHandlerTest --code-coverage --result-format human
 ```
 
-Assign `Support_SLA_Agent` to an agent user, place **Support SLA Work Queue** on a Lightning page, create sample Cases, and schedule the hourly monitor with `SlaEscalationScheduler.scheduleHourly();` in Execute Anonymous. See the [developer walkthrough](docs/developer-guide.md), [reviewer explanation](docs/reviewer-explanation.md), [manual setup](docs/manual-setup.md), [acceptance tests](docs/acceptance-tests.md), and [demo script](docs/demo-script.md).
+`Support_SLA_Agent` is assigned to the preview user. To populate the queue, create sample Cases with Product Area set to **Core Platform** or **Integrations**, an open status, and a priority covered by the included SLA policies. Schedule the hourly monitor with `SlaEscalationScheduler.scheduleHourly();` in Execute Anonymous when you are ready to demo automated escalations. See the [developer walkthrough](docs/developer-guide.md), [reviewer explanation](docs/reviewer-explanation.md), [manual setup](docs/manual-setup.md), [acceptance tests](docs/acceptance-tests.md), and [demo script](docs/demo-script.md).
 
 ## Source material
 
