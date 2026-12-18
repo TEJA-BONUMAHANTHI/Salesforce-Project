@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Support SLA Work Queue" icon-name="standard:case">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-combobox label="Status" value={statusFilter} options={statusOptions} onchange={handleFilter}></lightning-combobox>
+            <template if:true={errorMessage}><div class="slds-text-color_error slds-m-top_small" role="alert">{errorMessage}</div></template>
+            <template if:true={loading}><lightning-spinner alternative-text="Loading support cases"></lightning-spinner></template>
+            <template if:true={hasCases}><ul class="slds-has-dividers_bottom-space slds-m-top_medium"><template for:each={cases} for:item="ticket"><li key={ticket.Id} class="slds-item slds-p-vertical_small"><div class="slds-grid slds-wrap slds-grid_align-spread"><div><a href={ticket.recordUrl} target="_blank">{ticket.CaseNumber}: {ticket.Subject}</a><p class="slds-text-body_small">{ticket.Product_Area__c} · {ticket.Priority} · {ticket.Status}</p></div><div><lightning-badge label={ticket.SLA_State__c}></lightning-badge><p class="slds-text-body_small">Resolve by {ticket.resolutionDueLabel}</p></div></div></li></template></ul></template>
+            <template if:true={empty}><p class="slds-m-top_medium">No open cases match this filter.</p></template>
+        </div>
+        <div slot="footer"><lightning-button label="Refresh" onclick={refresh}></lightning-button></div>
+    </lightning-card>
+</template>

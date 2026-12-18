@@ -1,0 +1,9 @@
+.sf/
+.sfdx/
+.localdevserver/
+node_modules/
+.DS_Store
+coverage/
+*.log
+force-app/main/default/**/package.xml
+package-lock.json

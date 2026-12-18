@@ -1,5 +1,7 @@
 # Acceptance and UAT Plan
 
+The `CaseSlaTriggerHandlerTest` class automates target calculation, first-response stamping, rejection when no policy exists, 200-record insertion, and asynchronous escalation-event creation. Run it in the target org after deployment. Manual UAT rows below still need a tester, actual result, and evidence capture before they can be marked passed.
+
 Use synthetic records. Record the tester persona, input, expected result, actual result, and evidence file for each run. Do not mark a case passed until the Salesforce behavior is observed.
 
 | Case | Persona | Scenario | Expected result | Story |

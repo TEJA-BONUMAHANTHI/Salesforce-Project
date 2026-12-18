@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <classAccesses><apexClass>SupportWorkController</apexClass><enabled>true</enabled></classAccesses>
+  <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Case</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+  <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Ticket_Escalation_Event__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+  <fieldPermissions><editable>true</editable><field>Case.Product_Area__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>true</editable><field>Case.Impact_Description__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.First_Response_Due__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.Resolution_Due__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.First_Response_At__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.SLA_State__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.SLA_Cycle__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Case.Resolution_Overdue__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

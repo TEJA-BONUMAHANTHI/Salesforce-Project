@@ -1,5 +1,9 @@
 # Build Plan and Milestone Tracker
 
+## Current implementation status
+
+The initial Salesforce DX source now includes Case SLA calculation, custom metadata policies, a configurable clock strategy, escalation batch/scheduler, idempotent escalation event records, agent work-queue LWC, permission-set starter, and Apex tests for core, bulk, and asynchronous behavior. Local XML parsing passed for all metadata files. Org deployment, Apex test/coverage review, Lightning page setup, screenshots, and manual UAT evidence remain outstanding; do not report these org checks as complete until recorded.
+
 ## Phase 0 — Environment and baseline
 
 - Confirm target Salesforce org, edition/licences, training sandbox status, and available test users.

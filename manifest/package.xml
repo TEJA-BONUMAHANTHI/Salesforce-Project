@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types>
+    <members>Ticket_Escalation_Event__c</members>
+    <members>SLA_Policy__mdt</members>
+    <members>SLA_Automation_Control__mdt</members>
+    <name>CustomObject</name>
+  </types>
+  <types><members>CaseSlaTrigger</members><name>ApexTrigger</name></types>
+  <types>
+    <members>BusinessHoursSlaClock</members><members>CaseSlaTriggerHandler</members>
+    <members>CaseSlaTriggerHandlerTest</members><members>ElapsedTimeSlaClock</members>
+    <members>SlaClock</members><members>SlaEscalationBatch</members>
+    <members>SlaEscalationScheduler</members><members>SlaPolicyProvider</members>
+    <members>SupportWorkController</members><name>ApexClass</name>
+  </types>
+  <types><members>*</members><name>CustomField</name></types>
+  <types>
+    <members>SLA_Policy.CorePlatform_High</members><members>SLA_Policy.CorePlatform_Medium</members>
+    <members>SLA_Policy.CorePlatform_Low</members><members>SLA_Policy.Integrations_High</members>
+    <members>SLA_Policy.Integrations_Medium</members><members>SLA_Policy.Integrations_Low</members>
+    <members>SLA_Automation_Control.Default</members><name>CustomMetadata</name>
+  </types>
+  <types><members>Support_SLA_Agent</members><name>PermissionSet</name></types>
+  <types><members>supportWorkPanel</members><name>LightningComponentBundle</name></types>
+  <version>66.0</version>
+</Package>

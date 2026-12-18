@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <label>Core Platform High</label>
+  <protected>false</protected>
+  <values><field>Product_Area_Key__c</field><value xsi:type="xsd:string">Core Platform</value></values>
+  <values><field>Priority_Key__c</field><value xsi:type="xsd:string">High</value></values>
+  <values><field>First_Response_Minutes__c</field><value xsi:type="xsd:double">30</value></values>
+  <values><field>Resolution_Minutes__c</field><value xsi:type="xsd:double">240</value></values>
+  <values><field>Warning_Before_Minutes__c</field><value xsi:type="xsd:double">15</value></values>
+</CustomMetadata>
